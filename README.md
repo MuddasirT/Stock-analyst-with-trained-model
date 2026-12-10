@@ -15,6 +15,15 @@ FastAPI will connect PDF ingestion, retrieval, deterministic Python calculations
 
 Build a reviewed stock research dataset from permitted sources and fine-tune an open-weight model with LoRA. A separate lab will train a small model from scratch. Benchmark the base model, RAG baseline, fine-tuned model with RAG, and full agent workflow on held-out companies and later filings. Track factual accuracy, numerical correctness, citation support, uncertainty handling, latency, and cost.
 
+## Next-trading-day forecasting for 10 stocks
+
+Train and evaluate a forecasting model on an initial universe of 10 Indian stocks. Use a fixed cutoff after each trading session and predict the next trading session's closing price. Show a point estimate, a prediction interval, and the forecast timestamp. The stock list will be chosen before benchmarking.
+
+- Market-data agents collect historical prices, volume, market and sector indices, and corporate actions.
+- Filings and news agents collect exchange disclosures, earnings, company and sector news, and relevant Indian and global news, including macroeconomic releases and geopolitical events, from permitted online sources.
+- Agents pass structured records with source URLs, publication and availability times, ticker relevance, and extracted facts. The forecasting engine deduplicates these records and uses only data available at the forecast cutoff. The research LLM explains forecasts with citations.
+- Backtest with walk-forward splits and compare with a previous-close baseline and a price-only model. Report price error, directional accuracy, and interval coverage per stock. Compare results with and without news features to measure their contribution.
+
 ## Learning checklist
 
 - [ ] 01 Python, environments, Git, secrets, and asyncio
